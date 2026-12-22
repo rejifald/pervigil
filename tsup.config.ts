@@ -8,7 +8,10 @@ export default defineConfig({
     supervisor: "src/supervisor.ts",
   },
   format: ["esm", "cjs"],
-  dts: true,
+  // tsup injects the deprecated `baseUrl` into its declaration build, which
+  // TypeScript 6 rejects (TS5101). Silenced here only, so `pnpm run typecheck`
+  // still reports deprecated options.
+  dts: { compilerOptions: { ignoreDeprecations: "6.0" } },
   clean: true,
   sourcemap: true,
   target: "node20",
